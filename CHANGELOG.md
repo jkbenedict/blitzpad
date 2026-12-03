@@ -5,6 +5,34 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/). Every release zip bumps
 the minor version (`package.sh` does this automatically).
 
+## [0.26.0] - 2026-12-03 (beta)
+
+### Changed
+- Fresh release build from the 0.25 source. No feature changes; the version number,
+  packages (`.zip`, `.deb`, `.src.rpm`) and the README's install commands move to 0.26.
+
+## [0.25.0] - 2026-11-28 (beta)
+
+### Added
+- **Edit › Line Operations**, a new submenu for line tools. Its first tool is
+  **Remove Duplicate Lines...**:
+  - Every duplicate line is **highlighted** in the editor while the dialog is open. A
+    duplicate is a line whose exact text already appeared higher up; the first copy is
+    always kept. Blank lines are left alone unless you tick *Include blank lines* (B).
+  - **Remove All** (A key or its check box) removes every highlighted duplicate in one go
+    (one Ctrl+Z brings them back).
+  - **One at a time** (O key or its check box) walks through the duplicates, marking the
+    current one in a stronger colour and asking each time: **Remove** (R), **Skip** (S),
+    **Remove All Remaining** (A) or **Stop** (Esc).
+  - **Wrap around** (W key or its check box): the search starts at the cursor line; when it
+    reaches the end of the file it continues from the top, so nothing above the cursor is
+    missed. Without it, only lines from the cursor down are touched.
+  - **Esc** closes the dialog and clears the highlight; **OK** (Enter) runs the choice.
+    Your Wrap around and blank-line choices are remembered in `[line-operations]`.
+- A `lineops` test (ctest): finding duplicates, blank lines, exact matching, scan order
+  with and without wrap around, removal (including the last line and CRLF files), undo,
+  and the highlight.
+
 ## [0.24.0] - 2026-11-27 (beta)
 
 ### Added

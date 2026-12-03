@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 # The product version lives here only. package.sh bumps it for every new zip.
-project(blitzpad VERSION 0.24.0 LANGUAGES CXX)
+project(blitzpad VERSION 0.26.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -68,6 +68,10 @@ add_executable(blitzpad
   src/runner.h
   src/rundialogs.cpp
   src/rundialogs.h
+  src/lineops.cpp
+  src/lineops.h
+  src/lineopsdialog.cpp
+  src/lineopsdialog.h
   src/search.cpp
   src/search.h
   src/finddialog.cpp
@@ -135,3 +139,7 @@ add_executable(run_test tests/run_test.cpp src/runner.cpp src/runner.h src/rundi
                src/prefs.cpp src/prefs.h)
 target_link_libraries(run_test PRIVATE Qt6::Widgets)
 add_test(NAME run COMMAND run_test)
+add_executable(lineops_test tests/lineops_test.cpp src/lineops.cpp src/lineops.h)
+target_include_directories(lineops_test PRIVATE ${QSCI_INCLUDE_DIR})
+target_link_libraries(lineops_test PRIVATE Qt6::Widgets ${QSCI_LIBRARY})
+add_test(NAME lineops COMMAND lineops_test)

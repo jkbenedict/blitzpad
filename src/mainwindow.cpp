@@ -13,6 +13,7 @@
 #include "fileformatdialog.h"
 #include "runner.h"
 #include "rundialogs.h"
+#include "lineopsdialog.h"
 
 #include <QAction>
 #include <QActionGroup>
@@ -165,6 +166,17 @@ void MainWindow::buildMenus()
             }
         }
         e->endUndoAction();
+    });
+    // Edit > Line Operations: more line tools will join this submenu later.
+    QMenu *lineOps = edit->addMenu(tr("Line &Operations"));
+    lineOps->addAction(tr("Remove &Duplicate Lines..."), this, [this] {
+        Editor *e = current();
+        if (!e) return;
+        if (e->isReadOnly()) { statusBar()->showMessage(tr("This file is read-only."), 3000); return; }
+        const int removed = RemoveDuplicatesDialog::run(e, this);
+        if (removed >= 0)
+            statusBar()->showMessage(removed == 1 ? tr("Removed 1 duplicate line.")
+                                                  : tr("Removed %1 duplicate lines.").arg(removed), 5000);
     });
 
     QMenu *view = menuBar()->addMenu(tr("&View"));

@@ -8,7 +8,7 @@
 
 *"I was tired of a slow TextEditor, so I worked fast for faster work, later!"*
 
-![Version](https://img.shields.io/badge/version-0.24.0-2b6cf0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.26.0-2b6cf0?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-BETA-ffb300?style=for-the-badge)
 ![Next](https://img.shields.io/badge/next-1.0%20QA-16328f?style=for-the-badge)
 ![Tested on Zorin OS](https://img.shields.io/badge/tested-Zorin%20OS%2018-15a6f0?style=for-the-badge&logo=zorin&logoColor=white)
@@ -33,7 +33,7 @@
 ---
 
 > [!IMPORTANT]
-> **This is the BlitzPad beta (0.24).** Every feature planned for the first release is in
+> **This is the BlitzPad beta (0.26).** Every feature planned for the first release is in
 > and covered by automated tests. It is tested on **Zorin OS 18** (Debian / Ubuntu family) and
 > **AlmaLinux 9 / 10** (RHEL family), so it has been tested on both Debian-based and
 > RHEL-based systems, with native `.deb` and `.rpm` packages. **Next up: a full QA pass
@@ -68,6 +68,9 @@ the same editing engine Notepad++ is built on. There's no Electron and no web vi
 - Line numbers, code folding, brace matching (**unmatched braces glow red**)
 - Multiple cursors, Alt+drag column selection
 - Duplicate line (Ctrl+D), toggle comment (Ctrl+Q), word wrap, zoom
+- **Edit › Line Operations › Remove Duplicate Lines**: highlights every repeated line, then
+  removes them all at once (**A**) or one at a time with a confirmation each (**O**), with
+  optional **wrap around** (**W**) from the end back to the top. The first copy is kept
 - **Smart auto-indent**: indent with Tab and Enter keeps your tabs on the next line;
   press Enter again on that untouched indented line and the indent is dropped, so the
   blank line has no stray tab and the next line starts at the left edge
@@ -126,7 +129,7 @@ the same editing engine Notepad++ is built on. There's no Electron and no web vi
 ## 🚀 Install
 
 ```sh
-unzip blitzpad-0.24.zip -d blitzpad && cd blitzpad
+unzip blitzpad-0.26.zip -d blitzpad && cd blitzpad
 ./install.sh
 ```
 
@@ -141,7 +144,7 @@ Linux 9+ use the same steps and are expected to work.
 
 ```sh
 sudo dnf install unzip
-unzip blitzpad-0.24.zip -d blitzpad && cd blitzpad
+unzip blitzpad-0.26.zip -d blitzpad && cd blitzpad
 ./install.sh
 ```
 
@@ -153,8 +156,8 @@ builds QScintilla from source if EPEL doesn't have it.
 
 ```sh
 cd blitzpad                                    # the unzipped release
-bash packaging/build-rpm.sh                    # writes blitzpad-0.24.0-1.el9.x86_64.rpm next to the folder
-sudo dnf install ../blitzpad-0.24.0-1.el9.*.rpm
+bash packaging/build-rpm.sh                    # writes blitzpad-0.26.0-1.el9.x86_64.rpm next to the folder
+sudo dnf install ../blitzpad-0.26.0-1.el9.*.rpm
 ```
 
 `build-rpm.sh` offers to install `rpm-build`, the build tools and the CRB repository with
@@ -214,15 +217,15 @@ Each beta also comes as native packages, which install to `/usr` and pull in the
 dependencies automatically:
 
 ```sh
-sudo apt install ./blitzpad_0.24.0-1_amd64.deb        # Zorin OS 18, Ubuntu 24.04+, Mint 22+, Debian 13
-sudo dnf install ./blitzpad-0.24.0-1.el9.x86_64.rpm   # AlmaLinux / Rocky / RHEL 9
+sudo apt install ./blitzpad_0.26.0-1_amd64.deb        # Zorin OS 18, Ubuntu 24.04+, Mint 22+, Debian 13
+sudo dnf install ./blitzpad-0.26.0-1.el9.x86_64.rpm   # AlmaLinux / Rocky / RHEL 9
 ```
 
 The `.deb` is ready to install. For AlmaLinux, the beta ships the source package
-(`blitzpad-0.24.0-1.src.rpm`): make the installable `.rpm` on your Alma machine with
+(`blitzpad-0.26.0-1.src.rpm`): make the installable `.rpm` on your Alma machine with
 `bash packaging/build-rpm.sh` from the unzipped release. It offers to install `rpm-build`,
 the build tools and the CRB repository with sudo, then writes the `.rpm` next to the
-folder. (`rpmbuild --rebuild blitzpad-0.24.0-1.src.rpm` works too, once the build tools
+folder. (`rpmbuild --rebuild blitzpad-0.26.0-1.src.rpm` works too, once the build tools
 are installed.) `bash packaging/build-deb.sh` makes the `.deb` the same way on Debian /
 Ubuntu / Zorin. Remove them with `sudo apt remove blitzpad` or
 `sudo dnf remove blitzpad`.
@@ -292,6 +295,7 @@ anything missing with sensible defaults.
 | `[colours]` | global colours, e.g. `text-bg=#1e1e1e` |
 | `[grammar-<language>]` | per-language colours; `default` means "inherit" |
 | `[run-<language>]` | what F5 does for that language: `mode`, `run-with`, `automate`, `automate-stop-on-error` |
+| `[line-operations]` | remembered choices for Remove Duplicate Lines (`wrap-around`, `include-blank-lines`) |
 | `[shortcuts]` | one line per menu command, e.g. `file.save-compressed=Ctrl+Shift+K` |
 | `[view]` · `[file-types]` · `[window]` · `[compress]` | view toggles, plain-text extensions, window size, last archive format |
 
@@ -393,7 +397,7 @@ CP437), BlitzPad tells you how many and lets you save as UTF-8 instead.
 
 ## 🧪 Beta status & road to 1.0
 
-**0.24 is feature-complete for the beta.** Every item from the original plan except
+**0.26 is feature-complete for the beta.** Every item from the original plan except
 inactive-tab memory saving is in, and it has automated tests for search, Save Compressed, language detection and encodings.
 Before calling it **Build 1.0**, BlitzPad goes through a dedicated **QA pass**:
 
@@ -439,9 +443,9 @@ Release zips have no wrapping folder: their contents *are* the repository root.
 
 ```sh
 cd ~/path/to/your/blitzpad-repo
-unzip -o ~/Downloads/blitzpad-0.24.zip   # -o overwrites older files
+unzip -o ~/Downloads/blitzpad-0.26.zip   # -o overwrites older files
 git add -A
-git commit -m "BlitzPad 0.24"
+git commit -m "BlitzPad 0.26"
 git push
 ```
 
