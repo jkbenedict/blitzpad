@@ -74,6 +74,7 @@ private:
     QMenu *m_langMenu;
     QActionGroup *m_langGroup;
     QAction *m_wrapAction;
+    QAction *m_lineNumbersAction = nullptr;
     FindDialog *m_findDlg = nullptr;
     QDockWidget *m_resultsDock = nullptr;
     QTreeWidget *m_results = nullptr;

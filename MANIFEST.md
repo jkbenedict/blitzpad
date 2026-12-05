@@ -1,17 +1,19 @@
-# BlitzPad manifest
+# blitzpad manifest
 
-What BlitzPad needs on each Linux distribution, and what each install method puts on
+What blitzpad needs on each Linux distribution, and what each install method puts on
 your system. `install.sh` (through `deps.sh`) checks these packages, lists the missing
 ones, asks, and installs them with `sudo`. The `.deb` and `.rpm` packages declare them,
-so `apt` and `dnf` pull them in for you.
+so `sudo apt install ./blitzpad_*.deb` and `sudo dnf install ./blitzpad-*.rpm` list the
+missing ones, ask, and install them (`dpkg -i` and `rpm -i` can't fetch anything; use apt /
+dnf, or `packaging/install-package.sh`, which does the same and also handles `.src.rpm`).
 
 Keep this file in step with `REQUIRED` / `RECOMMENDED` in `deps.sh`, the `Depends` and
 `Recommends` in `packaging/build-deb.sh`, and the `BuildRequires` / `Recommends` in
 `packaging/blitzpad.spec`.
 
-## Status (beta 0.26)
+## Status (beta 0.27)
 
-BlitzPad is **tested on Debian-based systems** (Zorin OS 18, apt / `.deb`) **and RHEL-based
+blitzpad is **tested on Debian-based systems** (Zorin OS 18, apt / `.deb`) **and RHEL-based
 systems** (AlmaLinux 9 / 10, dnf / `.rpm`). Every other distribution below is expected to
 work but not yet tested.
 
@@ -28,28 +30,29 @@ work but not yet tested.
 
 ## Dependencies
 
-**Required** packages are needed to build BlitzPad (and, for Qt and QScintilla, to run it).
+**Required** packages are needed to build blitzpad (and, for Qt and QScintilla, to run it).
 **Recommended** packages add the Qt Wayland plugin, 7-Zip for *Save Compressed*,
-monospace fonts with wide Unicode coverage, and UTF-8 locale data. BlitzPad runs without
+monospace fonts with wide Unicode coverage, and UTF-8 locale data. blitzpad runs without
 them. Where two names are given ("a or b"), either one will do.
 
 ### Zorin OS, Ubuntu, Debian, Linux Mint, Pop!_OS (apt)
 
 | | Packages |
 |---|---|
-| Required | `build-essential` `cmake` `qt6-base-dev` `libqscintilla2-qt6-dev` |
+| Required | `build-essential` `cmake` `qt6-base-dev` `libqscintilla2-qt6-dev` `qt6-qpa-plugins` |
 | Recommended | `qt6-wayland` · `p7zip-full` or `7zip` · `fonts-dejavu-core` · `fonts-noto-mono` · `locales` |
-| `.deb` runtime | `libqt6core6t64`, `libqt6gui6t64`, `libqt6widgets6t64`, `libqscintilla2-qt6-15`, `libc6`, `libstdc++6`, `libgcc-s1` (worked out from the binary by `dpkg-shlibdeps`) |
+| `.deb` runtime (Depends) | `libqt6core6t64`, `libqt6gui6t64`, `libqt6widgets6t64`, `libqt6network6t64`, `libqscintilla2-qt6-15`, `libc6`, `libstdc++6`, `libgcc-s1` (worked out from the binary by `dpkg-shlibdeps`), plus `qt6-qpa-plugins` (Qt's X11 plugin, loaded at run time, so `dpkg-shlibdeps` can't see it; without it blitzpad won't start) |
+| `.deb` Recommends | `qt6-wayland` · `qt6-gtk-platformtheme` · `p7zip-full` or `7zip` · `fonts-dejavu-core` · `fonts-noto-mono` · `locales` (apt installs these too, unless told not to) |
 
 ### AlmaLinux, Rocky Linux, RHEL, CentOS Stream, Oracle Linux 9 and 10 (dnf)
 
 | | Packages |
 |---|---|
 | Repositories | **EPEL** (`epel-release`) and **CRB** / CodeReady Builder (`crb enable`, or `subscription-manager` on RHEL). The installer enables both after asking. |
-| Required | `gcc-c++` `make` `cmake` `qt6-qtbase-devel` (AppStream, with CRB) · `qscintilla-qt6-devel` (EPEL; if missing, QScintilla 2.14.1 is downloaded and compiled into BlitzPad) |
+| Required | `gcc-c++` `make` `cmake` `qt6-qtbase-devel` (AppStream, with CRB) · `qscintilla-qt6-devel` (EPEL; if missing, QScintilla 2.14.1 is downloaded and compiled into blitzpad) |
 | Recommended | `qt6-qtwayland` · `7zip` or `p7zip-plugins` (EPEL) · `dejavu-sans-mono-fonts` · `google-noto-sans-mono-fonts` · `glibc-langpack-en` |
 | Also used | `curl` or `wget`, and `tar`, only when QScintilla is built from source |
-| `.rpm` runtime | `qt6-qtbase`, `qt6-qtbase-gui` (as `libQt6Core.so.6`, `libQt6Gui.so.6`, `libQt6Widgets.so.6`, `libQt6PrintSupport.so.6`, added by `rpmbuild`), `libstdc++`, `glibc`. QScintilla is built in, so EPEL is not needed to run the `.rpm`. |
+| `.rpm` runtime (Requires) | `qt6-qtbase`, `qt6-qtbase-gui` (named in the spec, and also as `libQt6Core.so.6`, `libQt6Gui.so.6`, `libQt6Widgets.so.6`, `libQt6Network.so.6`, `libQt6PrintSupport.so.6`, added by `rpmbuild`), `libstdc++`, `glibc`. QScintilla is built in, so EPEL is not needed to run the `.rpm`. |
 | `.rpm` build | `rpm-build` plus the required packages above (CRB enabled; EPEL not needed) |
 
 ### Fedora 39+ (dnf)
@@ -93,12 +96,12 @@ Wayland plugin, 7-Zip, DejaVu or Noto monospace fonts and a UTF-8 locale.
 **Why `/usr/local` for all-users installs?** On every distribution the installer knows
 (Zorin / Ubuntu / Debian / Mint, Fedora, AlmaLinux / Rocky / RHEL, Arch, openSUSE), `/usr/bin`
 belongs to the package manager, and software you build and install yourself goes in
-`/usr/local`. That keeps `apt` and `dnf` from ever clashing with BlitzPad. The installer uses
+`/usr/local`. That keeps `apt` and `dnf` from ever clashing with blitzpad. The installer uses
 `/usr` instead on a distribution it doesn't know, or where `/usr/local/bin` isn't on `PATH`.
 `--prefix=DIR` picks another place. The `.deb` and `.rpm` packages are managed by the
 package manager, so they install to `/usr`.
 
-Installs made by BlitzPad 0.17 and older used `/usr` for all users. Installing 0.18 for all
+Installs made by blitzpad 0.17 and older used `/usr` for all users. Installing 0.18 for all
 users removes that older copy, and `install.sh --uninstall --system` removes both.
 
 Your settings live in `~/.blitzpad/` and are never touched by installing, upgrading or

@@ -8,7 +8,7 @@
 namespace LineOps {
 using Sci = QsciScintillaBase;
 
-// Scintilla markers used for the highlight (BlitzPad uses no others this high).
+// Scintilla markers used for the highlight (blitzpad uses no others this high).
 constexpr int kDupMarker = 21;
 constexpr int kCurMarker = 22;
 

@@ -50,6 +50,8 @@ static const QList<QPair<const char *, QVariant>> &optionDefaults()
         {"editor/long-line-marker-column", 0},
         // Used when a file isn't valid UTF-8 and has no byte-order mark, e.g. CP437.
         {"editor/fallback-encoding", QStringLiteral("ISO-8859-1")},
+        // One window per user: opening a file while blitzpad runs adds a tab to it.
+        {"startup/single-instance", true},
         {"view/wordWrap", false},
         {"view/showWhitespace", false},
         {"view/useNativeFileDialogs", false},
@@ -74,8 +76,8 @@ bool ensureConfig()
         QFile f(readme);
         if (f.open(QIODevice::WriteOnly | QIODevice::Text)) {
             QTextStream(&f) <<
-                "Your own file formats for BlitzPad live here, one .ini file each.\n"
-                "Create and edit them with Options > Create File Format... in BlitzPad.\n\n"
+                "Your own file formats for blitzpad live here, one .ini file each.\n"
+                "Create and edit them with Options > Create File Format... in blitzpad.\n\n"
                 "[language]  name, extensions (space separated), case-sensitive\n"
                 "[syntax]    line-comment, block-comment-start, block-comment-end,\n"
                 "            string-delimiters, escape-char, keywords, keywords2 (space\n"

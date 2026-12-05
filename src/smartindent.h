@@ -4,7 +4,7 @@
 
 class QsciScintilla;
 
-// Smart Enter for auto-indent (BlitzPad 0.21):
+// Smart Enter for auto-indent (blitzpad 0.21):
 //  * Tabs the user typed are kept: when Enter carries a tab-indented line's
 //    indentation onto the next line, it is written with tabs, whatever the
 //    editor/use-tabs preference says.

@@ -30,10 +30,7 @@ void Editor::applyCommonSettings()
     // Line numbers, plus a fold margin. Every option comes from [editor] in
     // preferences.ini; the values here are only the first-run defaults.
     setMarginType(0, QsciScintilla::NumberMargin);
-    const bool numbers = Prefs::get("editor/line-numbers", true).toBool();
-    setMarginLineNumbers(0, numbers);
-    m_lastLineDigits = 0;
-    if (numbers) updateMarginWidth(); else setMarginWidth(0, 0);
+    setLineNumbersVisible(Prefs::get("editor/line-numbers", true).toBool());
     setFolding(Prefs::get("editor/folding", true).toBool() ? QsciScintilla::BoxedTreeFoldStyle
                                                             : QsciScintilla::NoFoldStyle, 2);
 
@@ -81,6 +78,13 @@ void Editor::keyPressEvent(QKeyEvent *e)
     QsciScintilla::keyPressEvent(e);
     m_smartIndent.afterEnter(this, line);
     SendScintilla(SCI_ENDUNDOACTION);
+}
+
+void Editor::setLineNumbersVisible(bool on)
+{
+    setMarginLineNumbers(0, on);
+    m_lastLineDigits = 0;
+    if (on) updateMarginWidth(); else setMarginWidth(0, 0);
 }
 
 void Editor::updateMarginWidth()

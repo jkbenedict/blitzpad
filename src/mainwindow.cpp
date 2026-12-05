@@ -186,6 +186,17 @@ void MainWindow::buildMenus()
         if (auto e = current()) e->setWrapMode(on ? QsciScintilla::WrapWord : QsciScintilla::WrapNone);
         Prefs::settings().setValue("view/wordWrap", on); // default for new tabs
     });
+    // Line numbers in the left-hand margin, for every tab; saved as [editor] line-numbers.
+    QAction *lineNums = m_lineNumbersAction = view->addAction(tr("&Line Numbers"));
+    lineNums->setCheckable(true);
+    lineNums->setChecked(Prefs::get("editor/line-numbers", true).toBool());
+    connect(lineNums, &QAction::toggled, this, [this](bool on) {
+        Prefs::settings().setValue("editor/line-numbers", on);
+        Prefs::settings().sync();
+        for (int i = 0; i < m_tabs->count(); ++i)
+            editorAt(i)->setLineNumbersVisible(on);
+    });
+    view->addSeparator();
     view->addAction(tr("Zoom &In"), QKeySequence::ZoomIn, this, [this] { if (auto e = current()) e->zoomIn(); });
     view->addAction(tr("Zoom &Out"), QKeySequence::ZoomOut, this, [this] { if (auto e = current()) e->zoomOut(); });
     view->addAction(tr("Reset Zoom"), QKeySequence(Qt::CTRL | Qt::Key_0), this, [this] { if (auto e = current()) e->zoomTo(0); });
@@ -403,9 +414,9 @@ void MainWindow::updateTabTitle(Editor *ed)
 void MainWindow::updateWindowTitle()
 {
     Editor *e = current();
-    if (!e) { setWindowTitle("BlitzPad"); return; }
+    if (!e) { setWindowTitle("blitzpad"); return; }
     const QString name = e->filePath().isEmpty() ? e->displayName() : e->filePath();
-    setWindowTitle((e->needsSave() ? "*" : "") + name + " - BlitzPad");
+    setWindowTitle((e->needsSave() ? "*" : "") + name + " - blitzpad");
 }
 
 void MainWindow::onCurrentTabChanged()
@@ -632,7 +643,7 @@ void MainWindow::showAbout()
     // Laid out as Jesse specified: title, 64x64 icon, version and build time,
     // author, motto, then an OKAY button.
     QDialog dlg(this);
-    dlg.setWindowTitle(tr("About BlitzPad"));
+    dlg.setWindowTitle(tr("About blitzpad"));
     auto *lay = new QVBoxLayout(&dlg);
     lay->setSpacing(10);
     lay->setContentsMargins(28, 22, 28, 18);
@@ -691,7 +702,7 @@ void MainWindow::updateTabMemStats()
     const double mb = residentMegabytes();
     const QString mem = mb < 0 ? QStringLiteral("?") : QString::number(qRound(mb));
     m_statsLabel->setText(tr("%1 %2 | %3 MBs").arg(tabs).arg(tabs == 1 ? tr("Tab") : tr("Tabs")).arg(mem));
-    m_statsLabel->setToolTip(tr("%1 open tab(s). BlitzPad is using %2 MB of RAM.\n"
+    m_statsLabel->setToolTip(tr("%1 open tab(s). blitzpad is using %2 MB of RAM.\n"
                                 "Updates when a tab opens or closes, and every 60 seconds.")
                                  .arg(tabs).arg(mb, 0, 'f', 1));
 }
@@ -1003,6 +1014,10 @@ void MainWindow::reloadPreferences()
     applyShortcuts();
     for (int i = 0; i < m_tabs->count(); ++i)
         editorAt(i)->reloadPreferences();
+    {   // the menu tick follows a hand edit of [editor] line-numbers
+        const QSignalBlocker b(m_lineNumbersAction);
+        m_lineNumbersAction->setChecked(Prefs::get("editor/line-numbers", true).toBool());
+    }
     statusBar()->showMessage(tr("Preferences reloaded from %1").arg(Prefs::filePath()), 5000);
 }
 
@@ -1165,7 +1180,7 @@ void MainWindow::askAboutUnknownFormat(Editor *ed)
     QMessageBox box(this);
     box.setWindowTitle(tr("Unknown file format"));
     box.setIcon(QMessageBox::Question);
-    box.setText(tr("BlitzPad doesn't recognise the format of <b>%1</b> (.%2 files).")
+    box.setText(tr("blitzpad doesn't recognise the format of <b>%1</b> (.%2 files).")
                     .arg(ed->displayName().toHtmlEscaped(), ext.toHtmlEscaped()));
     box.setInformativeText(tr("Open it as plain text, or create a file format for .%1 files "
                               "with its own grammar, symbols, folding and colours?").arg(ext));

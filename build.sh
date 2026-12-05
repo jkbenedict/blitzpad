@@ -1,5 +1,5 @@
 #!/bin/bash
-# BlitzPad build and install script.
+# blitzpad build and install script.
 #
 #   ./build.sh                interactive: checks packages, builds, tests, offers to install
 #   ./build.sh -y             answer "yes" to every question (unattended)
@@ -40,7 +40,7 @@ ask() {
 if [ "$CHECK_DEPS" = 1 ]; then
     deps_main
     if [ "$DEPS_OK" = 0 ]; then
-        echo "BlitzPad can't be built until the required packages above are installed."
+        echo "blitzpad can't be built until the required packages above are installed."
         exit 1
     fi
 fi
@@ -48,8 +48,8 @@ fi
 # No QScintilla package (some AlmaLinux / RHEL releases): build it from source.
 cmake_args=(-DCMAKE_BUILD_TYPE=Release -DQSCINTILLA_SOURCE_DIR=)
 if ! deps_have_system_qsci; then
-    deps_fetch_qscintilla || { echo "BlitzPad needs QScintilla for Qt 6 to build."; exit 1; }
-    echo "Using the QScintilla source in $QSCI_SOURCE_DIR (built into BlitzPad, no extra library)."
+    deps_fetch_qscintilla || { echo "blitzpad needs QScintilla for Qt 6 to build."; exit 1; }
+    echo "Using the QScintilla source in $QSCI_SOURCE_DIR (built into blitzpad, no extra library)."
     cmake_args=(-DCMAKE_BUILD_TYPE=Release -DQSCINTILLA_SOURCE_DIR="$QSCI_SOURCE_DIR")
 fi
 
@@ -66,7 +66,7 @@ bold "Built $(./build/blitzpad --version)."
 # install.sh puts the program, its icon and its menu entry in the right places,
 # for just you (~/.local) or for everyone (/usr).
 if [ "$OFFER_INSTALL" = 1 ]; then
-    if ask "Install BlitzPad now (program, icon and applications-menu entry)?"; then
+    if ask "Install blitzpad now (program, icon and applications-menu entry)?"; then
         if [ "$ASSUME_YES" = 1 ]; then bash ./install.sh --skip-build --no-package -y
         else bash ./install.sh --skip-build --no-package; fi
     else

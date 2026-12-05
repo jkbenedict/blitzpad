@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds an .rpm package of BlitzPad for AlmaLinux / Rocky / RHEL 9 and 10 (and Fedora).
+# Builds an .rpm package of blitzpad for AlmaLinux / Rocky / RHEL 9 and 10 (and Fedora).
 #
 #   bash packaging/build-rpm.sh [output-dir]
 #

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=BlitzPad
+Name=blitzpad
 GenericName=Text Editor
 Comment=Fast text and code editor
 Exec=blitzpad %F

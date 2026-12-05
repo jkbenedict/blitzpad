@@ -1,5 +1,5 @@
 #!/bin/bash
-# BlitzPad installer.
+# blitzpad installer.
 #
 #   ./install.sh               build (via build.sh) and install, asking for your choices
 #   ./install.sh --user        install just for you (no sudo):  ~/.local/...
@@ -7,11 +7,11 @@
 #   ./install.sh --prefix=DIR  with --system, install under DIR instead (e.g. --prefix=/usr)
 #   ./install.sh --skip-build  install the program already built in ./build
 #   ./install.sh --package     also make a release zip with package.sh (bumps the version)
-#   ./install.sh --uninstall   remove BlitzPad (asks which install, or use with --user/--system)
+#   ./install.sh --uninstall   remove blitzpad (asks which install, or use with --user/--system)
 #   ./install.sh --skip-deps   don't check for (or install) missing packages
 #   ./install.sh -y            answer yes to every question
 #
-# Before building, it checks the packages BlitzPad needs (deps.sh), lists the missing
+# Before building, it checks the packages blitzpad needs (deps.sh), lists the missing
 # ones, asks, and installs them with sudo: apt on Zorin / Ubuntu / Debian / Mint,
 # dnf on Fedora and on AlmaLinux / Rocky / RHEL (where it also enables EPEL and CRB).
 #
@@ -71,10 +71,10 @@ choose_mode() {
     [ -n "$MODE" ] && return
     local sp; sp=$(system_prefix)
     if [ "$ASSUME_YES" = 1 ]; then
-        MODE=system; echo "Install BlitzPad for all users ($sp/bin/blitzpad, needs sudo)? [Y/n] y"; return
+        MODE=system; echo "Install blitzpad for all users ($sp/bin/blitzpad, needs sudo)? [Y/n] y"; return
     fi
     if [ ! -t 0 ]; then MODE=user; echo "No terminal, so installing just for you (use --system for all users)."; return; fi
-    if ask "Install BlitzPad for all users on this computer? ($sp/bin/blitzpad, needs sudo; No installs just for you in ~/.local)" y; then
+    if ask "Install blitzpad for all users on this computer? ($sp/bin/blitzpad, needs sudo; No installs just for you in ~/.local)" y; then
         MODE=system
     else
         MODE=user
@@ -131,9 +131,9 @@ refresh_caches() {
 
 uninstall() {
     choose_mode; set_paths
-    bold "Removing BlitzPad ($MODE install)..."
+    bold "Removing blitzpad ($MODE install)..."
     if [ "$MODE" = system ]; then
-        # Also clears installs made by BlitzPad 0.17 and older, which used /usr.
+        # Also clears installs made by blitzpad 0.17 and older, which used /usr.
         local pre
         for pre in /usr/local /usr ${PREFIX:+"${PREFIX%/}"}; do
             has_system_files "$pre" || continue
@@ -152,11 +152,11 @@ uninstall() {
 
 if [ "$UNINSTALL" = 1 ]; then uninstall; exit 0; fi
 
-# ---- 1. Check the packages BlitzPad needs, offer to install them with sudo ---
+# ---- 1. Check the packages blitzpad needs, offer to install them with sudo ---
 if [ "$CHECK_DEPS" = 1 ]; then
     deps_main
     if [ "$DEPS_OK" = 0 ] && [ "$SKIP_BUILD" = 0 ]; then
-        echo "BlitzPad can't be built until the required packages above are installed."
+        echo "blitzpad can't be built until the required packages above are installed."
         exit 1
     fi
     echo
@@ -182,7 +182,7 @@ fi
 
 # ---- 4. Install ------------------------------------------------------------
 choose_mode; set_paths
-bold "Installing BlitzPad $(./build/blitzpad --version | awk '{print $2}') ($MODE install)..."
+bold "Installing blitzpad $(./build/blitzpad --version | awk '{print $2}') ($MODE install)..."
 [ -n "$SUDO" ] && echo "(sudo may ask for your password)"
 
 $SUDO install -Dm755 build/blitzpad "$BIN_DIR/blitzpad"
@@ -208,7 +208,7 @@ rm -f "$tmp_desktop"
 if [ "$ICON_ROOT" != /usr/share/icons/hicolor ] && [ ! -f "$ICON_ROOT/index.theme" ] && [ -f /usr/share/icons/hicolor/index.theme ]; then
     $SUDO cp /usr/share/icons/hicolor/index.theme "$ICON_ROOT/index.theme"
 fi
-# Upgrading from BlitzPad 0.17 or older, which installed for all users into /usr:
+# Upgrading from blitzpad 0.17 or older, which installed for all users into /usr:
 # remove that copy so there is only one program and one menu entry.
 if [ "$MODE" = system ] && [ "$SYS_PREFIX" != /usr ] && has_system_files /usr; then
     echo "Removing the older all-users install from /usr..."
@@ -217,7 +217,7 @@ if [ "$MODE" = system ] && [ "$SYS_PREFIX" != /usr ] && has_system_files /usr; t
 fi
 refresh_caches
 
-bold "BlitzPad is installed."
+bold "blitzpad is installed."
 echo "  Program:    $BIN_DIR/blitzpad"
 echo "  Menu entry: $APPS_DIR/blitzpad.desktop"
 echo "  Icons:      $ICON_ROOT/<size>/apps/blitzpad.png and scalable/apps/blitzpad.svg"

@@ -5,7 +5,7 @@
 #include <QString>
 #include <QStringList>
 
-// Character encodings BlitzPad can open and save: Unicode, DOS / terminal code
+// Character encodings blitzpad can open and save: Unicode, DOS / terminal code
 // pages (CP437 and friends), Windows and ISO-8859 code pages, and East Asian
 // multi-byte encodings where the system's Qt has them (through ICU).
 //

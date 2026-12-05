@@ -43,7 +43,7 @@ int main(int argc, char **argv)
     ed.setEolMode(QsciScintilla::EolUnix);
     ed.setAutoIndent(true);
     ed.setTabWidth(4);
-    ed.setIndentationsUseTabs(false);   // BlitzPad's default
+    ed.setIndentationsUseTabs(false);   // blitzpad's default
     SmartIndent si;
 
     // 1. Tabs the user typed are carried onto the next line as tabs.

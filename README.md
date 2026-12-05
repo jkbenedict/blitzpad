@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="data/icons/blitzpad-32.png" width="32" height="32" alt="BlitzPad icon">
+<img src="data/icons/blitzpad-32.png" width="32" height="32" alt="blitzpad icon">
 
-# BlitzPad
+# blitzpad
 
 **A blazing-fast text and code editor for Linux, in the spirit of Notepad++.**
 
 *"I was tired of a slow TextEditor, so I worked fast for faster work, later!"*
 
-![Version](https://img.shields.io/badge/version-0.26.0-2b6cf0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.27.0-2b6cf0?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-BETA-ffb300?style=for-the-badge)
 ![Next](https://img.shields.io/badge/next-1.0%20QA-16328f?style=for-the-badge)
 ![Tested on Zorin OS](https://img.shields.io/badge/tested-Zorin%20OS%2018-15a6f0?style=for-the-badge&logo=zorin&logoColor=white)
@@ -33,7 +33,7 @@
 ---
 
 > [!IMPORTANT]
-> **This is the BlitzPad beta (0.26).** Every feature planned for the first release is in
+> **This is the blitzpad beta (0.27).** Every feature planned for the first release is in
 > and covered by automated tests. It is tested on **Zorin OS 18** (Debian / Ubuntu family) and
 > **AlmaLinux 9 / 10** (RHEL family), so it has been tested on both Debian-based and
 > RHEL-based systems, with native `.deb` and `.rpm` packages. **Next up: a full QA pass
@@ -41,10 +41,10 @@
 > [Beta status & road to 1.0](#-beta-status--road-to-10), and please
 > [report anything odd](#-help-test-the-beta).
 
-## ⚡ Why BlitzPad?
+## ⚡ Why blitzpad?
 
 GNOME's default Text Editor (the one Zorin OS ships) can take *seconds* to open even a small
-file. BlitzPad opens in **about 40 ms**, uses **about 35 MB of RAM**, and gives you what
+file. blitzpad opens in **about 40 ms**, uses **about 35 MB of RAM**, and gives you what
 Windows users get from Notepad++: tabs, real syntax colouring, and serious search and
 replace with regular expressions.
 
@@ -52,7 +52,7 @@ Under the hood it is native C++17 with Qt 6 and **QScintilla**, the Qt port of S
 the same editing engine Notepad++ is built on. There's no Electron and no web view.
 
 <div align="center">
-<img src="docs/screenshots/editor.png" width="820" alt="BlitzPad with three tabs open, C++ syntax colouring and the tab and memory counter">
+<img src="docs/screenshots/editor.png" width="820" alt="blitzpad with three tabs open, C++ syntax colouring and the tab and memory counter">
 </div>
 
 ## ✨ Features
@@ -62,10 +62,14 @@ the same editing engine Notepad++ is built on. There's no Electron and no web vi
 
 ### ✏️ Editing
 - Tabs: open many files at once, switch with Ctrl+Tab or Ctrl+PgUp/PgDn
+- **One window per user**: opening a file while blitzpad is already running (from Files, a
+  terminal or another program) adds it as a new tab in the running window instead of starting
+  a second blitzpad. `blitzpad --new-instance file` starts a separate one anyway
 - Syntax colouring for **60 languages**, including PHP, QB64, C/C++, Python, Bash, Go, Rust,
   JavaScript/TypeScript, HTML/CSS and Markdown, each detected automatically
   ([full list](#-supported-languages))
-- Line numbers, code folding, brace matching (**unmatched braces glow red**)
+- Line numbers (show or hide them with **View › Line Numbers**), code folding, brace
+  matching (**unmatched braces glow red**)
 - Multiple cursors, Alt+drag column selection
 - Duplicate line (Ctrl+D), toggle comment (Ctrl+Q), word wrap, zoom
 - **Edit › Line Operations › Remove Duplicate Lines**: highlights every repeated line, then
@@ -129,22 +133,29 @@ the same editing engine Notepad++ is built on. There's no Electron and no web vi
 ## 🚀 Install
 
 ```sh
-unzip blitzpad-0.26.zip -d blitzpad && cd blitzpad
+mkdir blitzpad && cd blitzpad        # or any folder you like
+unzip ~/Downloads/blitzpad-0.27.zip  # unpacks right here: no extra sub-folder
 ./install.sh
 ```
+
+The zip has no top-level folder, so `unzip` puts its files straight into the folder you
+are in. (The Files app's *Extract Here* adds a folder named after the zip whenever an
+archive holds more than one item; use `unzip`, or Archive Manager's *Extract* and pick
+the folder, to avoid that.)
 
 This works the same on Zorin / Ubuntu / Debian (apt) and on AlmaLinux / Rocky / RHEL (dnf).
 
 ### 🎩 On AlmaLinux and other RHEL-based systems
 
-BlitzPad is tested on **AlmaLinux 9 and 10**. Rocky Linux, RHEL, CentOS Stream and Oracle
+blitzpad is tested on **AlmaLinux 9 and 10**. Rocky Linux, RHEL, CentOS Stream and Oracle
 Linux 9+ use the same steps and are expected to work.
 
 **Option 1: install with `install.sh`** (builds from source, installs to `/usr/local`)
 
 ```sh
 sudo dnf install unzip
-unzip blitzpad-0.26.zip -d blitzpad && cd blitzpad
+mkdir blitzpad && cd blitzpad
+unzip ~/Downloads/blitzpad-0.27.zip
 ./install.sh
 ```
 
@@ -155,9 +166,9 @@ builds QScintilla from source if EPEL doesn't have it.
 **Option 2: build and install the `.rpm`** (installs to `/usr`, managed by `dnf`)
 
 ```sh
-cd blitzpad                                    # the unzipped release
-bash packaging/build-rpm.sh                    # writes blitzpad-0.26.0-1.el9.x86_64.rpm next to the folder
-sudo dnf install ../blitzpad-0.26.0-1.el9.*.rpm
+cd blitzpad                                    # the folder you unzipped into
+bash packaging/build-rpm.sh                    # writes blitzpad-0.27.0-1.el9.x86_64.rpm next to the folder
+sudo dnf install ../blitzpad-0.27.0-1.el9.*.rpm
 ```
 
 `build-rpm.sh` offers to install `rpm-build`, the build tools and the CRB repository with
@@ -173,8 +184,8 @@ That's it. `install.sh`:
    on Fedora and AlmaLinux / Rocky / RHEL. On the RHEL family it also offers to enable the
    **EPEL** and **CRB** repositories, which hold some of the packages. If your distribution
    has no QScintilla package, it downloads the QScintilla source and builds it into
-   BlitzPad, so nothing extra has to be installed.
-2. **Builds and tests.** It compiles BlitzPad and runs the automated tests.
+   blitzpad, so nothing extra has to be installed.
+2. **Builds and tests.** It compiles blitzpad and runs the automated tests.
 3. **Installs it where you choose:**
 
 | | 👥 All users (`--system`, sudo) | 👤 Just for me (`--user`) |
@@ -183,13 +194,13 @@ That's it. `install.sh`:
 | Menu entry | `/usr/local/share/applications/` | `~/.local/share/applications/` |
 | Icon | `/usr/local/share/icons/hicolor/…` | `~/.local/share/icons/hicolor/…` |
 
-It asks **"Install BlitzPad for all users?"** first; answer No to install just for you.
+It asks **"Install blitzpad for all users?"** first; answer No to install just for you.
 All-users installs go in `/usr/local`, where Zorin, Ubuntu, Debian, Fedora, AlmaLinux and
 the other supported distros expect software you install yourself (`/usr/bin` belongs to the
 package manager). On a system it doesn't recognise, it uses `/usr`. The full list of
 dependencies and installed files for each distro is in [MANIFEST.md](MANIFEST.md).
 
-Then it refreshes the icon and menu caches, so BlitzPad shows up in your applications menu
+Then it refreshes the icon and menu caches, so blitzpad shows up in your applications menu
 with its icon. If the icon doesn't appear straight away, log out and back in.
 
 <details>
@@ -203,36 +214,56 @@ with its icon. If the icon doesn't appear straight away, log out and back in.
 | `--skip-deps` | Don't check for or install missing packages |
 | `--skip-build` | Install what's already built in `./build` |
 | `--package` | Also make a release zip (raises the version number) |
-| `--uninstall` | Remove BlitzPad (your settings in `~/.blitzpad/` stay) |
+| `--uninstall` | Remove blitzpad (your settings in `~/.blitzpad/` stay) |
 
 `./deps.sh` on its own only checks and installs packages (`./deps.sh --check` just lists
-what's missing). `./build.sh` on its own checks packages, builds and tests. You can also run BlitzPad without
+what's missing). `./build.sh` on its own checks packages, builds and tests. You can also run blitzpad without
 installing: `./build/blitzpad [files…]`.
 
 </details>
 
 ### 📦 .deb and .rpm packages
 
-Each beta also comes as native packages, which install to `/usr` and pull in their
-dependencies automatically:
+Each beta also comes as native packages, which install to `/usr`. They declare
+everything they need (Qt 6, QScintilla, the Qt X11 plugin...), so the package manager
+lists whatever is missing, asks `Do you want to continue? [Y/n]`, and installs it along
+with blitzpad:
 
 ```sh
-sudo apt install ./blitzpad_0.26.0-1_amd64.deb        # Zorin OS 18, Ubuntu 24.04+, Mint 22+, Debian 13
-sudo dnf install ./blitzpad-0.26.0-1.el9.x86_64.rpm   # AlmaLinux / Rocky / RHEL 9
+sudo apt install ./blitzpad_0.27.0-1_amd64.deb        # Zorin OS 18, Ubuntu 24.04+, Mint 22+, Debian 13
+sudo dnf install ./blitzpad-0.27.0-1.el9.x86_64.rpm   # AlmaLinux / Rocky / RHEL 9
 ```
 
+Double-clicking the `.deb` in Zorin's Files app opens it in Software, which fetches the
+dependencies too. **Don't use `sudo dpkg -i`**: dpkg can't download anything, so it
+stops with "dependency problems" and leaves blitzpad half-installed (`sudo apt -f install`
+finishes the job). A package can't install its own dependencies from inside its install
+scripts, because apt/dnf are locked while it runs; asking and installing is the package
+manager's job, and `apt install` / `dnf install` do exactly that.
+
+Or let the helper do all of it, for a `.deb`, `.rpm` or `.src.rpm`:
+
+```sh
+bash packaging/install-package.sh ~/Downloads/blitzpad_0.27.0-1_amd64.deb
+bash packaging/install-package.sh ~/Downloads/blitzpad-0.27.0-1.src.rpm   # builds, then installs
+```
+
+It lists the missing packages, asks once, and installs them and blitzpad with `sudo`. On
+AlmaLinux it also offers EPEL (for 7-Zip) and, for the `.src.rpm`, enables CRB, installs
+the build tools with `dnf builddep`, builds the `.rpm` and installs it.
+
 The `.deb` is ready to install. For AlmaLinux, the beta ships the source package
-(`blitzpad-0.26.0-1.src.rpm`): make the installable `.rpm` on your Alma machine with
+(`blitzpad-0.27.0-1.src.rpm`): make the installable `.rpm` on your Alma machine with
 `bash packaging/build-rpm.sh` from the unzipped release. It offers to install `rpm-build`,
 the build tools and the CRB repository with sudo, then writes the `.rpm` next to the
-folder. (`rpmbuild --rebuild blitzpad-0.26.0-1.src.rpm` works too, once the build tools
+folder. (`rpmbuild --rebuild blitzpad-0.27.0-1.src.rpm` works too, once the build tools
 are installed.) `bash packaging/build-deb.sh` makes the `.deb` the same way on Debian /
 Ubuntu / Zorin. Remove them with `sudo apt remove blitzpad` or
 `sudo dnf remove blitzpad`.
 
 ### Supported systems
 
-BlitzPad is **tested on Debian-based systems** (Zorin OS 18) **and RHEL-based systems**
+blitzpad is **tested on Debian-based systems** (Zorin OS 18) **and RHEL-based systems**
 (AlmaLinux 9 / 10). The rest are expected to work and are part of the 1.0 QA pass.
 
 | System | Package manager | Beta status |
@@ -269,18 +300,18 @@ Unicode coverage, and UTF-8 locale data.
 **AlmaLinux / Rocky / RHEL:** the installer enables EPEL (`epel-release`) and CRB
 (`crb enable`, or `subscription-manager` on RHEL) after you say yes. Where EPEL has no
 `qscintilla-qt6-devel`, it downloads QScintilla 2.14.1 (checksum-checked) into
-`third_party/` and compiles it into BlitzPad as a static library.
+`third_party/` and compiles it into blitzpad as a static library.
 
 **Fonts:** DejaVu Sans Mono and Noto Mono cover accented letters, Greek, Cyrillic,
 box-drawing and most symbols, so nothing shows up as empty boxes. You can pick any font
 with `font-family` and `font-size` under `[editor]` in preferences.ini.
-**Locale:** BlitzPad works in UTF-8, and the installer checks that your system has a UTF-8 locale.
+**Locale:** blitzpad works in UTF-8, and the installer checks that your system has a UTF-8 locale.
 
 </details>
 
 ## ⚙️ Preferences
 
-Everything lives in **`~/.blitzpad/`**. BlitzPad checks it on every start and recreates
+Everything lives in **`~/.blitzpad/`**. blitzpad checks it on every start and recreates
 anything missing with sensible defaults.
 
 ```
@@ -297,6 +328,7 @@ anything missing with sensible defaults.
 | `[run-<language>]` | what F5 does for that language: `mode`, `run-with`, `automate`, `automate-stop-on-error` |
 | `[line-operations]` | remembered choices for Remove Duplicate Lines (`wrap-around`, `include-blank-lines`) |
 | `[shortcuts]` | one line per menu command, e.g. `file.save-compressed=Ctrl+Shift+K` |
+| `[startup]` | `single-instance`: `true` (default) hands files to an already running blitzpad; `false` always starts a new window |
 | `[view]` · `[file-types]` · `[window]` · `[compress]` | view toggles, plain-text extensions, window size, last archive format |
 
 Edit it with **Options › Edit preferences.ini**, then **Options › Reload Preferences**.
@@ -327,7 +359,7 @@ gcc -Wall %current_filename% -o %current_name%
 cp %current_name% ~/bin/
 ```
 
-- Commands run with `/bin/sh` in the file's folder, **in the background**: BlitzPad stays
+- Commands run with `/bin/sh` in the file's folder, **in the background**: blitzpad stays
   responsive, output appears as it arrives, and **Stop** ends a run.
 - **Unsaved changes are saved first**, because the command works on the file on disk. A new,
   never-saved file asks for a name first.
@@ -338,7 +370,7 @@ cp %current_name% ~/bin/
 
 ## 🌐 Supported languages
 
-BlitzPad colours **60 languages** out of the box. It picks the language from the file's
+blitzpad colours **60 languages** out of the box. It picks the language from the file's
 extension, its name (`Makefile`, `Dockerfile`, `Gemfile`…) or its first line (`#!` lines
 such as `#!/usr/bin/env php`, `<?php`, `<?xml`, `<!DOCTYPE html>`, `%!PS`, `\documentclass`).
 You can always switch with the **Language** menu, which groups them like this:
@@ -357,7 +389,7 @@ Format…** (listed under *Your formats*).
 PHP files are coloured as PHP mixed with HTML, so templates with `<?php … ?>` and
 `<?= … ?>` blocks look right in both parts.
 
-<img src="docs/screenshots/php.png" width="820" alt="A PHP file in BlitzPad with PHP and HTML colouring">
+<img src="docs/screenshots/php.png" width="820" alt="A PHP file in blitzpad with PHP and HTML colouring">
 
 **QB64 / QBasic** gets its own colouring: QBasic keywords, QB64's `_`-prefixed statements
 and functions (`_NEWIMAGE`, `_PRINTSTRING`, `_TRIM$`…), `$` metacommands (`$CONSOLE`,
@@ -365,11 +397,11 @@ and functions (`_NEWIMAGE`, `_PRINTSTRING`, `_TRIM$`…), `$` metacommands (`$CO
 line numbers and labels, and type suffixes (`` $ % %% & && ! # ## ~% ` ``). Keywords match
 in any case.
 
-<img src="docs/screenshots/qb64.png" width="820" alt="A QB64 program in BlitzPad with keywords, QB64 statements, metacommands and comments coloured">
+<img src="docs/screenshots/qb64.png" width="820" alt="A QB64 program in blitzpad with keywords, QB64 statements, metacommands and comments coloured">
 
 ## 🔤 Character encodings
 
-BlitzPad opens and saves files in **59 encodings**, including the old DOS and terminal
+blitzpad opens and saves files in **59 encodings**, including the old DOS and terminal
 code pages. Files with a byte-order mark or valid UTF-8 are detected by themselves.
 Anything else opens in your default (ISO-8859-1 unless you change it), except `.nfo`,
 `.diz` and `.ans` files, which open as **CP437** so DOS box drawing shows correctly.
@@ -382,7 +414,7 @@ The **Encoding** menu has three parts:
   (`fallback-encoding` in `[editor]` in preferences.ini).
 
 If you save a file in an encoding that can't hold some of its characters (say, `€` in
-CP437), BlitzPad tells you how many and lets you save as UTF-8 instead.
+CP437), blitzpad tells you how many and lets you save as UTF-8 instead.
 
 | Group | Encodings |
 |---|---|
@@ -393,13 +425,13 @@ CP437), BlitzPad tells you how many and lets you save as UTF-8 instead.
 | **East Asian** | Shift_JIS, EUC-JP, GBK, GB18030, Big5, EUC-KR (shown when your Qt has ICU support, as on Ubuntu, Zorin, Fedora and Arch) |
 | **Other** | Mac Roman, Mac Cyrillic |
 
-<img src="docs/screenshots/cp437.png" width="820" alt="A CP437 .nfo file with DOS box drawing in BlitzPad">
+<img src="docs/screenshots/cp437.png" width="820" alt="A CP437 .nfo file with DOS box drawing in blitzpad">
 
 ## 🧪 Beta status & road to 1.0
 
-**0.26 is feature-complete for the beta.** Every item from the original plan except
+**0.27 is feature-complete for the beta.** Every item from the original plan except
 inactive-tab memory saving is in, and it has automated tests for search, Save Compressed, language detection and encodings.
-Before calling it **Build 1.0**, BlitzPad goes through a dedicated **QA pass**:
+Before calling it **Build 1.0**, blitzpad goes through a dedicated **QA pass**:
 
 - [x] **Tested distributions.** Zorin OS 18 (Debian / Ubuntu family) and AlmaLinux 9 & 10 (RHEL family)
 - [ ] **More distributions.** Zorin 17, Ubuntu 22.04, Debian 12, Mint, Fedora, Rocky Linux, RHEL, Arch, openSUSE
@@ -443,9 +475,9 @@ Release zips have no wrapping folder: their contents *are* the repository root.
 
 ```sh
 cd ~/path/to/your/blitzpad-repo
-unzip -o ~/Downloads/blitzpad-0.26.zip   # -o overwrites older files
+unzip -o ~/Downloads/blitzpad-0.27.zip   # -o overwrites older files
 git add -A
-git commit -m "BlitzPad 0.26"
+git commit -m "blitzpad 0.27"
 git push
 ```
 
@@ -455,7 +487,7 @@ those relative paths.
 
 ## 🦅 Thank you to Them Crooked Vultures
 
-BlitzPad was built to the sound of **Them Crooked Vultures**, and especially
+blitzpad was built to the sound of **Them Crooked Vultures**, and especially
 **"Reptiles"** from their self-titled 2009 album. Thank you for the soundtrack. 🎸
 
 Listen to "Reptiles" and the album *Them Crooked Vultures*:
@@ -471,18 +503,18 @@ Listen to "Reptiles" and the album *Them Crooked Vultures*:
 
 ## 📄 License
 
-BlitzPad is released under the **[MIT License](LICENSE.md)**. Copyright © 2026 JK Benedict.
+blitzpad is released under the **[MIT License](LICENSE.md)**. Copyright © 2026 JK Benedict.
 
 It is built on [QScintilla](https://www.riverbankcomputing.com/software/qscintilla/)
 (GPL-3.0) and [Qt 6](https://www.qt.io/) (LGPL-3.0), which keep their own licences. Because
-QScintilla is GPL-3.0, compiled BlitzPad programs are distributed under the GPL-3.0 as a
-whole. MIT code may be combined with GPL code, and BlitzPad's source is always available.
+QScintilla is GPL-3.0, compiled blitzpad programs are distributed under the GPL-3.0 as a
+whole. MIT code may be combined with GPL code, and blitzpad's source is always available.
 See [LICENSE.md](LICENSE.md) for the details.
 
 <div align="center">
 <br>
 
-**BlitzPad**, by [JK Benedict](https://github.com/jkbenedict)
+**blitzpad**, by [JK Benedict](https://github.com/jkbenedict)
 
 <sub>Built on <a href="https://www.riverbankcomputing.com/software/qscintilla/">QScintilla</a> · <a href="https://www.scintilla.org/">Scintilla</a> · <a href="https://www.qt.io/">Qt 6</a></sub>
 

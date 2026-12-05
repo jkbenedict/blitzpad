@@ -1,7 +1,7 @@
 #!/bin/bash
-# BlitzPad dependency checker. Sourced by install.sh and build.sh, or run on its own:
+# blitzpad dependency checker. Sourced by install.sh and build.sh, or run on its own:
 #
-#   ./deps.sh        check what BlitzPad needs, list what's missing, ask, install with sudo
+#   ./deps.sh        check what blitzpad needs, list what's missing, ask, install with sudo
 #   ./deps.sh -y     the same, answering yes
 #   ./deps.sh --check  only list what's missing (installs nothing; exit 1 if something required is missing)
 #
@@ -68,7 +68,7 @@ deps_detect() {
 deps_lists() {
     case "$DEPS_FAMILY" in
       apt)
-        REQUIRED="build-essential cmake qt6-base-dev libqscintilla2-qt6-dev"
+        REQUIRED="build-essential cmake qt6-base-dev libqscintilla2-qt6-dev qt6-qpa-plugins"
         RECOMMENDED="qt6-wayland p7zip-full|7zip fonts-dejavu-core fonts-noto-mono locales" ;;
       dnf)
         REQUIRED="gcc-c++ make cmake qt6-qtbase-devel qscintilla-qt6-devel"
@@ -188,7 +188,7 @@ deps_have_system_qsci() {
 deps_main() {
     local check_only=0; [ "${1:-}" = --check ] && check_only=1
     deps_detect; deps_lists
-    deps_bold "Checking what BlitzPad needs on $OS_NAME"
+    deps_bold "Checking what blitzpad needs on $OS_NAME"
 
     if [ -z "$DEPS_FAMILY" ]; then
         echo "This Linux isn't one the installer knows. Install these yourself, then run it again:"
@@ -217,7 +217,7 @@ deps_main() {
     fi
 
     if [ ${#missing_req[@]} -eq 0 ] && [ ${#missing_rec[@]} -eq 0 ]; then
-        echo "Everything BlitzPad needs is already installed."
+        echo "Everything blitzpad needs is already installed."
     else
         if [ ${#missing_req[@]} -gt 0 ]; then
             echo "Missing (required to build):"

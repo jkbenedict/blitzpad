@@ -34,6 +34,8 @@ public:
     QString eolName() const;
     // Re-reads [editor] options and colours from preferences.ini.
     void reloadPreferences() { applyCommonSettings(); setLanguage(m_language); }
+    // Shows or hides the line-number margin (View > Line Numbers).
+    void setLineNumbersVisible(bool on);
 
 protected:
     void keyPressEvent(QKeyEvent *e) override;

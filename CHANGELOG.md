@@ -1,9 +1,48 @@
 # Changelog
 
-All notable changes to BlitzPad are listed here, newest first.
+All notable changes to blitzpad are listed here, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/). Every release zip bumps
 the minor version (`package.sh` does this automatically).
+
+## [0.27.0] - 2026-12-05 (beta)
+
+### Added
+- **View › Line Numbers** shows or hides the line-number margin on the left, in every open
+  tab at once. The choice is saved as `line-numbers` in `[editor]` of preferences.ini (the
+  same setting as before, now with a menu switch), and can get a shortcut as
+  `view.line-numbers` in `[shortcuts]`.
+- **One blitzpad per user.** Opening a file while blitzpad is already running (double-click
+  in Files, `blitzpad file` in a terminal, "Open With" from another program) no longer starts
+  a second process: the file is handed to the running blitzpad, opens there as a new tab, and
+  its window comes to the front. Starting blitzpad with no file just brings the running window
+  forward. It uses a private per-user socket in `$XDG_RUNTIME_DIR`; a socket left behind by a
+  crash is cleaned up automatically. `[startup] single-instance=false` turns it off, and
+  `blitzpad --new-instance` starts a separate window anyway.
+- `packaging/install-package.sh`: installs a `.deb`, `.rpm` or `.src.rpm` with everything it
+  needs. It lists the missing packages, asks once, and installs them and blitzpad with sudo
+  (apt or dnf). On AlmaLinux it offers EPEL for 7-Zip, and for a `.src.rpm` it enables CRB,
+  installs the build tools with `dnf builddep`, builds the `.rpm` and installs it. It also
+  repairs a half-finished `dpkg -i` install.
+- A `singleinstance` test (ctest): no running instance, stale socket, relative paths made
+  absolute, spaces and non-ASCII names, the empty "just come forward" message, repeat
+  hand-overs.
+
+### Changed
+- The name is written **blitzpad**, all lowercase, everywhere: window title, About, menu
+  entry, packages, README and this changelog.
+- The `.deb` now **depends on `qt6-qpa-plugins`** (Qt's X11 window plugin). It is loaded at
+  run time, so it wasn't detected automatically and was only a recommendation of Qt; without
+  it blitzpad wouldn't start. `qt6-gtk-platformtheme` is recommended, so dialogs match GNOME.
+  `build-deb.sh` stops instead of making a package with no dependencies if `dpkg-shlibdeps`
+  fails.
+- The `.rpm` names `qt6-qtbase` and `qt6-qtbase-gui` as requirements explicitly.
+- README: the install steps unzip **into the current folder** (`unzip blitzpad-0.27.zip`),
+  with no extra `blitzpad/` sub-folder, and explain that Files' *Extract Here* adds a folder
+  of its own. The zip itself has never had a top folder. The package section explains that
+  `sudo apt install ./blitzpad_*.deb` and `sudo dnf install ./blitzpad-*.rpm` list missing
+  dependencies, ask, and install them, and why `dpkg -i` doesn't.
+- blitzpad now links Qt 6 Network (part of Qt's base package everywhere) for the hand-over.
 
 ## [0.26.0] - 2026-12-03 (beta)
 
@@ -96,13 +135,13 @@ the minor version (`package.sh` does this automatically).
   and auto-indent off.
 
 ### Changed
-- README and MANIFEST.md: BlitzPad is tested on **Debian-based** (Zorin OS 18) and
+- README and MANIFEST.md: blitzpad is tested on **Debian-based** (Zorin OS 18) and
   **RHEL-based** (AlmaLinux 9 / 10) systems.
 
 ## [0.20.0] - 2026-11-27 (beta)
 
 ### Changed
-- README: BlitzPad is shown as tested on **AlmaLinux 9 / 10** (RHEL family) as well as
+- README: blitzpad is shown as tested on **AlmaLinux 9 / 10** (RHEL family) as well as
   Zorin OS 18, with badges, the beta notice and the 1.0 checklist updated. Rocky Linux,
   RHEL, CentOS Stream and Oracle Linux are listed as expected to work, matching MANIFEST.md.
 - README: a new **"On AlmaLinux and other RHEL-based systems"** section with both ways to
@@ -128,7 +167,7 @@ the minor version (`package.sh` does this automatically).
 - `install.sh --prefix=DIR` to choose where an all-users install goes.
 
 ### Changed
-- `install.sh` now asks **"Install BlitzPad for all users on this computer?"** (Yes by
+- `install.sh` now asks **"Install blitzpad for all users on this computer?"** (Yes by
   default). All-users installs go to `/usr/local/bin`, `/usr/local/share/applications` and
   `/usr/local/share/icons` on the distros the installer knows, since their rules keep
   `/usr/bin` for the package manager; on an unknown system it uses `/usr`.
@@ -162,7 +201,7 @@ the minor version (`package.sh` does this automatically).
   Run it alone with `./deps.sh`, or `./deps.sh --check` to only list what's missing.
 - **QScintilla from source**: where a distribution has no QScintilla for Qt 6 package,
   `build.sh` downloads QScintilla 2.14.1 (checksum-checked) into `third_party/` and CMake
-  compiles it into BlitzPad as a static library (`-DQSCINTILLA_SOURCE_DIR=...`).
+  compiles it into blitzpad as a static library (`-DQSCINTILLA_SOURCE_DIR=...`).
 - Packages that may go by two names are handled either way (for example `7zip` or
   `p7zip-plugins`); the first one your repositories offer is installed.
 - `install.sh --skip-deps` and `build.sh --skip-deps` to skip the package check.
@@ -183,7 +222,7 @@ the minor version (`package.sh` does this automatically).
   - *East Asian*: Shift_JIS, EUC-JP, GBK, GB18030, Big5, EUC-KR (where Qt has ICU).
   - *Other*: Mac Roman, Mac Cyrillic.
 
-  Single-byte code pages are built into BlitzPad, so they work on every system. Every byte
+  Single-byte code pages are built into blitzpad, so they work on every system. Every byte
   survives opening and saving unchanged. The tables are generated by
   `tools/gen_codepages.py`.
 - **Encoding menu** (between View and Language):
@@ -238,7 +277,7 @@ the minor version (`package.sh` does this automatically).
 ## [0.12.0] - 2026-11-18
 
 ### Added
-- **`LICENSE.md`**: BlitzPad is released under the **MIT License** (Copyright (c) 2026
+- **`LICENSE.md`**: blitzpad is released under the **MIT License** (Copyright (c) 2026
   JK Benedict). The file also lists the third-party components (QScintilla GPL-3.0,
   Qt 6 LGPL-3.0, 7-Zip LGPL-2.1) and explains that compiled programs linking QScintilla
   are distributed under the GPL-3.0 as a whole.
@@ -274,7 +313,7 @@ The beta release. (Version 0.9 was skipped on purpose.)
 ## [0.8.0] - 2026-11-18
 
 ### Changed
-- **About window rearranged**, top to bottom: "-- blitzpad --", the 64x64 BlitzPad icon,
+- **About window rearranged**, top to bottom: "-- blitzpad --", the 64x64 blitzpad icon,
   "Version x.y.z (HH:MM DD-Mon-YYYY)" with the build time in 24-hour format,
   "By JK Benedict" with the GitHub link, the new motto ("I was tired of a slow
   TextEditor, so I worked fast for faster work, later!"), and an OKAY button.
@@ -283,7 +322,7 @@ The beta release. (Version 0.9 was skipped on purpose.)
 ## [0.7.0] - 2026-11-18
 
 ### Added
-- **BlitzPad icon**: a page with a lightning bolt, as a scalable SVG plus PNGs at
+- **blitzpad icon**: a page with a lightning bolt, as a scalable SVG plus PNGs at
   16, 24, 32, 48, 64, 128, 256 and 512 px (`data/icons/`). It is also built into the
   program, so the window has its icon even before installing.
 - **`install.sh`** (executable). It runs `build.sh` (packages, build, tests), offers to run
@@ -300,11 +339,11 @@ The beta release. (Version 0.9 was skipped on purpose.)
 - `cmake --install` now installs the icons too.
 
 ### Changed
-- The menu entry (`blitzpad.desktop`) uses the BlitzPad icon instead of the generic
+- The menu entry (`blitzpad.desktop`) uses the blitzpad icon instead of the generic
   text-editor one. It also gains `StartupWMClass`, `TryExec`, keywords and more file
   types, and passes `desktop-file-validate`.
 - The app tells the desktop which `.desktop` file it belongs to, so GNOME, KDE and
-  others (including on Wayland) show the BlitzPad icon in the dock and taskbar.
+  others (including on Wayland) show the blitzpad icon in the dock and taskbar.
 - `build.sh` no longer installs by itself. Its last question now runs `install.sh`.
 
 ## [0.6.0] - 2026-11-18
@@ -313,7 +352,7 @@ The beta release. (Version 0.9 was skipped on purpose.)
 - **File format detection** when a file opens: by extension, by known file names
   (Makefile, CMakeLists.txt, LICENSE...), and by content (`#!` lines, `<?xml`,
   HTML doctype, diffs). Files with no extension open as plain text.
-- **Unknown formats prompt**: if a file's extension isn't recognised, BlitzPad asks
+- **Unknown formats prompt**: if a file's extension isn't recognised, blitzpad asks
   whether to open it as **Plain Text** or **Create File Format...**. Cancel opens it as
   plain text. "Always open .xyz files as plain text" stops the question for that
   extension (stored in `[file-types]` in preferences.ini).
@@ -381,12 +420,12 @@ The beta release. (Version 0.9 was skipped on purpose.)
   neither worked; Ctrl+Q is now only Toggle Comment, as in Notepad++.
 - **Redo** also accepts Ctrl+Y (as well as Ctrl+Shift+Z).
 - Settings moved from Qt's default location to `~/.blitzpad/preferences.ini`.
-- README rewritten: what BlitzPad is, supported systems and required packages.
+- README rewritten: what blitzpad is, supported systems and required packages.
 
 ## [0.4.0] - 2026-11-18
 
 ### Fixed
-- **Save / Save As dialog never appeared** on some GNOME/Zorin setups. BlitzPad
+- **Save / Save As dialog never appeared** on some GNOME/Zorin setups. blitzpad
   now uses Qt's own file dialog by default. *View > Use System File Dialogs*
   switches back to the desktop's dialog.
 
@@ -396,7 +435,7 @@ The beta release. (Version 0.9 was skipped on purpose.)
 ## [0.3.0] - 2026-11-17
 
 ### Changed
-- Renamed the project from FastPad to **BlitzPad**: program, binary, menu entry,
+- Renamed the project from FastPad to **blitzpad**: program, binary, menu entry,
   scripts and documentation.
 - The version is now set in one place (`CMakeLists.txt`), and `blitzpad --version`
   prints it.

@@ -1,7 +1,7 @@
-# RPM spec for BlitzPad: AlmaLinux / Rocky / RHEL 9 and 10, and Fedora.
+# RPM spec for blitzpad: AlmaLinux / Rocky / RHEL 9 and 10, and Fedora.
 # Build it with packaging/build-rpm.sh, which fills in the version and sources.
 #
-# QScintilla is compiled into BlitzPad (static) by default, because EPEL doesn't
+# QScintilla is compiled into blitzpad (static) by default, because EPEL doesn't
 # always carry qscintilla-qt6. To link the system one instead:
 #   rpmbuild -ba --with system_qscintilla blitzpad.spec
 %bcond_with system_qscintilla
@@ -17,7 +17,7 @@ Name:           blitzpad
 Version:        @VERSION@
 Release:        1%{?dist}
 Summary:        Fast Notepad++-style text editor
-# BlitzPad is MIT; linked with QScintilla (GPL-3.0), the binary is GPL-3.0 as a whole.
+# blitzpad is MIT; linked with QScintilla (GPL-3.0), the binary is GPL-3.0 as a whole.
 License:        MIT AND GPL-3.0-only
 Source0:        blitzpad-%{version}.tar.gz
 %if %{without system_qscintilla}
@@ -32,6 +32,10 @@ BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qscintilla-qt6-devel
 %endif
 # Shared-library dependencies (Qt 6, libstdc++...) are added automatically by rpmbuild.
+# Named as well, so `dnf install ./blitzpad-*.rpm` always fetches Qt 6 Widgets and the
+# X11 platform plugin (both in qt6-qtbase-gui) from AppStream.
+Requires:       qt6-qtbase%{?_isa}
+Requires:       qt6-qtbase-gui%{?_isa}
 Recommends:     qt6-qtwayland
 Recommends:     (7zip or p7zip-plugins)
 Recommends:     dejavu-sans-mono-fonts
@@ -39,7 +43,7 @@ Recommends:     google-noto-sans-mono-fonts
 Recommends:     glibc-langpack-en
 
 %description
-BlitzPad is a fast graphical text editor for Linux in the style of Notepad++:
+blitzpad is a fast graphical text editor for Linux in the style of Notepad++:
 syntax colouring for 60 languages, regex find and replace, 59 encodings and
 code pages, and Save Compressed (7-Zip).
 

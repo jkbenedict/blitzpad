@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 # The product version lives here only. package.sh bumps it for every new zip.
-project(blitzpad VERSION 0.26.0 LANGUAGES CXX)
+project(blitzpad VERSION 0.27.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,7 +11,7 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
 
 # QScintilla (Qt port of Scintilla, the editing engine Notepad++ uses).
 # Packaged on most distros: libqscintilla2-qt6-dev (Debian/Ubuntu/Zorin),
@@ -91,6 +91,8 @@ add_executable(blitzpad
   src/encodings.cpp
   src/encodings.h
   src/codepage_tables.inc
+  src/singleinstance.cpp
+  src/singleinstance.h
 )
 target_include_directories(blitzpad PRIVATE ${QSCI_INCLUDE_DIR})
 # Build time for the About window, e.g. "14:05 18-Nov-2026" (set when CMake configures).
@@ -98,7 +100,7 @@ string(TIMESTAMP BLITZPAD_BUILD_DATE "%H:%M %d-%b-%Y")
 target_compile_definitions(blitzpad PRIVATE
   BLITZPAD_VERSION="${PROJECT_VERSION}"
   BLITZPAD_BUILD_DATE="${BLITZPAD_BUILD_DATE}")
-target_link_libraries(blitzpad PRIVATE Qt6::Widgets ${QSCI_LIBRARY})
+target_link_libraries(blitzpad PRIVATE Qt6::Widgets Qt6::Network ${QSCI_LIBRARY})
 
 include(GNUInstallDirs)
 install(TARGETS blitzpad RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
@@ -143,3 +145,6 @@ add_executable(lineops_test tests/lineops_test.cpp src/lineops.cpp src/lineops.h
 target_include_directories(lineops_test PRIVATE ${QSCI_INCLUDE_DIR})
 target_link_libraries(lineops_test PRIVATE Qt6::Widgets ${QSCI_LIBRARY})
 add_test(NAME lineops COMMAND lineops_test)
+add_executable(singleinstance_test tests/singleinstance_test.cpp src/singleinstance.cpp src/singleinstance.h)
+target_link_libraries(singleinstance_test PRIVATE Qt6::Network)
+add_test(NAME singleinstance COMMAND singleinstance_test)

@@ -24,18 +24,18 @@ SOFTWARE.
 
 ## Third-party components
 
-BlitzPad's own source code is under the MIT License above. It is built with these
+blitzpad's own source code is under the MIT License above. It is built with these
 libraries, which keep their own licences:
 
-| Component | Licence | How BlitzPad uses it |
+| Component | Licence | How blitzpad uses it |
 |---|---|---|
 | [QScintilla](https://www.riverbankcomputing.com/software/qscintilla/) (Qt port of Scintilla) | GPL-3.0 (or a commercial licence from Riverbank Computing) | Linked as a shared library from your distribution |
 | [Qt 6](https://www.qt.io/) | LGPL-3.0 | Linked as shared libraries from your distribution |
 | [7-Zip](https://www.7-zip.org/) / p7zip | LGPL-2.1 (with unRAR restriction) | Run as a separate program for Save Compressed |
 
-Because QScintilla is GPL-3.0, a compiled BlitzPad program, such as `prebuilt/blitzpad`
+Because QScintilla is GPL-3.0, a compiled blitzpad program, such as `prebuilt/blitzpad`
 in the release zips, is a combined work that must be distributed under the terms of the
 GPL-3.0. That is allowed, because MIT code may be combined with GPL code. In practice it
-means that anyone you give a BlitzPad binary to must also be able to get its source code,
+means that anyone you give a blitzpad binary to must also be able to get its source code,
 which every release zip and the GitHub repository provide. The MIT licence still applies
-to BlitzPad's own source files.
+to blitzpad's own source files.
